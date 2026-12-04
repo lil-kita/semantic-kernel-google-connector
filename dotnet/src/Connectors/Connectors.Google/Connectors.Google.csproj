@@ -15,14 +15,16 @@
 
   <PropertyGroup>
     <!-- NuGet Package Settings -->
+    <VersionPrefix>1.82.0</VersionPrefix>
+    <PackageVersion>$(VersionPrefix)-$(VersionSuffix)</PackageVersion>
     <PackageId>Community.SemanticKernel.Connectors.Google</PackageId>
     <Title>Community Semantic Kernel - Google Connectors (Unofficial)</Title>
     <Authors>Microsoft; lil-kita</Authors>
-    <Description>Unofficial fork of the Semantic Kernel Google connectors, based on upstream 1.81.0-alpha. Fixes Gemini function-response messages to use the supported user role. Contains GoogleAI/VertexAI generation and embedding services.</Description>
+    <Description>Unofficial fork of the Semantic Kernel Google connectors. Fixes Gemini function-response messages to use the supported user role. Contains GoogleAI/VertexAI generation and embedding services.</Description>
     <PackageProjectUrl>https://github.com/lil-kita/semantic-kernel-google-connector</PackageProjectUrl>
     <RepositoryUrl>https://github.com/lil-kita/semantic-kernel-google-connector</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Serialize Gemini tool results with the user role while preserving function-response payloads and internal tool roles.</PackageReleaseNotes>
+    <PackageReleaseNotes>Build against Semantic Kernel 1.82.0. Retains the Gemini tool-result user-role fix, including preservation of function-response payloads and internal tool roles.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -36,8 +38,8 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Publish'">
-    <PackageVersion Update="Microsoft.SemanticKernel.Abstractions" Version="1.81.0" />
-    <PackageVersion Update="Microsoft.SemanticKernel.Core" Version="1.81.0" />
+    <PackageVersion Update="Microsoft.SemanticKernel.Abstractions" Version="$(VersionPrefix)" />
+    <PackageVersion Update="Microsoft.SemanticKernel.Core" Version="$(VersionPrefix)" />
     <PackageReference Include="Microsoft.SemanticKernel.Abstractions" />
     <PackageReference Include="Microsoft.SemanticKernel.Core" />
   </ItemGroup>

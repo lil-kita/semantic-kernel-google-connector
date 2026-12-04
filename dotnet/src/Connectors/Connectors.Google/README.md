@@ -1,8 +1,7 @@
 # Community Semantic Kernel Google Connectors
 
-This is an **unofficial fork**, not a Microsoft or Google release. It is based on
-`Microsoft.SemanticKernel.Connectors.Google` version `1.81.0-alpha` from the
-upstream `dotnet-1.81.0` tag.
+This is an **unofficial fork** of `Microsoft.SemanticKernel.Connectors.Google`,
+not a Microsoft or Google release.
 
 ## Patch
 
@@ -18,13 +17,13 @@ change empty-response handling or retry behavior.
 Replace your reference to `Microsoft.SemanticKernel.Connectors.Google` with:
 
 ```xml
-<PackageReference Include="Community.SemanticKernel.Connectors.Google" Version="1.81.0-alpha.1" />
+<PackageReference Include="Community.SemanticKernel.Connectors.Google" Version="1.82.0-alpha.1" />
 ```
 
 Do not install both Google connector packages together: they contain the same
 `Microsoft.SemanticKernel.Connectors.Google` assembly. Existing namespaces and
 connector APIs are unchanged. Continue using the official Semantic Kernel core
-and abstractions packages at compatible `1.81.0` versions.
+and abstractions packages at compatible `1.82.0` versions.
 
 The package targets .NET 10, .NET 8, and .NET Standard 2.0.
 
@@ -37,7 +36,7 @@ dotnet pack src\Connectors\Connectors.Google\Connectors.Google.csproj -c Publish
 ```
 
 The `Publish` configuration compiles against the official, signed Semantic Kernel
-`1.81.0` packages. Other configurations retain upstream project references for
+`1.82.0` packages. Other configurations retain upstream project references for
 development and tests. Use `Publish` for distribution: locally built unsigned
 core assemblies are not interchangeable with the official NuGet assemblies.
 
