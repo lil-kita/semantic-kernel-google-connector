@@ -43,7 +43,7 @@ internal sealed class GeminiResponse
         /// Gets the number of cached content tokens used.
         /// </summary>
         [JsonPropertyName("cachedContentTokenCount")]
-        public int CachedContentTokenCount { get; set; }
+        public int? CachedContentTokenCount { get; set; }
 
         /// <summary>
         /// Gets the number of thoughts tokens used.

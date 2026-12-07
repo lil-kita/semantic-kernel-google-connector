@@ -14,6 +14,9 @@ public sealed class GeminiMetadata : ReadOnlyDictionary<string, object?>
 {
     internal GeminiMetadata() : base(new Dictionary<string, object?>()) { }
 
+    internal GeminiMetadata(int? cachedContentTokenCount) : this()
+        => this.SetValueInDictionary(cachedContentTokenCount, nameof(this.CachedContentTokenCount));
+
     private GeminiMetadata(IDictionary<string, object?> dictionary) : base(dictionary) { }
 
     /// <summary>
@@ -46,6 +49,10 @@ public sealed class GeminiMetadata : ReadOnlyDictionary<string, object?>
     /// <summary>
     /// The count of cached content tokens.
     /// </summary>
+    /// <remarks>
+    /// Returns zero when the count is unavailable. Use the dictionary entry with this property's
+    /// name to distinguish an unavailable count (null) from an explicitly reported zero.
+    /// </remarks>
     public int CachedContentTokenCount
     {
         get => (this.GetValueFromDictionary(nameof(this.CachedContentTokenCount)) as int?) ?? 0;

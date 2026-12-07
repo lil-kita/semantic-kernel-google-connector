@@ -3,7 +3,7 @@
 This is an **unofficial fork** of `Microsoft.SemanticKernel.Connectors.Google`,
 not a Microsoft or Google release.
 
-## Patch
+## Patches
 
 Gemini function-response messages serialize with `role: "user"` instead of the
 unsupported `role: "function"`. Internal Semantic Kernel tool roles,
@@ -12,12 +12,19 @@ unsupported `role: "function"`. Internal Semantic Kernel tool roles,
 This patch addresses the rejected tool-result continuation request. It does not
 change empty-response handling or retry behavior.
 
+Cached-token metadata preserves whether Gemini supplied a count, for both chat
+and streaming responses. The `CachedContentTokenCount` dictionary entry is `null`
+when usage metadata or the cached count is absent/null, `0` for an explicitly
+reported zero, and the reported integer otherwise. The existing
+`GeminiMetadata.CachedContentTokenCount` property still returns `0` when the count
+is unavailable; read the dictionary entry when that distinction matters.
+
 ## Installation
 
 Replace your reference to `Microsoft.SemanticKernel.Connectors.Google` with:
 
 ```xml
-<PackageReference Include="Community.SemanticKernel.Connectors.Google" Version="1.82.0-alpha.1" />
+<PackageReference Include="Community.SemanticKernel.Connectors.Google" Version="1.82.1-alpha.1" />
 ```
 
 Do not install both Google connector packages together: they contain the same

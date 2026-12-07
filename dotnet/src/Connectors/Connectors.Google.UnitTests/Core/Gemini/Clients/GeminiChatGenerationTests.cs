@@ -165,11 +165,31 @@ public sealed class GeminiChatGenerationTests : IDisposable
         }
 
         Assert.Equal(testDataResponse.UsageMetadata!.PromptTokenCount, metadata.PromptTokenCount);
-        Assert.Equal(testDataResponse.UsageMetadata!.CachedContentTokenCount, metadata.CachedContentTokenCount);
+        Assert.Equal(testDataResponse.UsageMetadata!.CachedContentTokenCount ?? 0, metadata.CachedContentTokenCount);
         Assert.Equal(testDataResponse.UsageMetadata!.ThoughtsTokenCount, metadata.ThoughtsTokenCount);
         Assert.Equal(testDataCandidate.TokenCount, metadata.CurrentCandidateTokenCount);
         Assert.Equal(testDataResponse.UsageMetadata.CandidatesTokenCount, metadata.CandidatesTokenCount);
         Assert.Equal(testDataResponse.UsageMetadata.TotalTokenCount, metadata.TotalTokenCount);
+    }
+
+    [Theory]
+    [InlineData("", null)]
+    [InlineData(",\"usageMetadata\":{}", null)]
+    [InlineData(",\"usageMetadata\":{\"promptTokenCount\":1000,\"totalTokenCount\":1200}", null)]
+    [InlineData(",\"usageMetadata\":{\"cachedContentTokenCount\":null}", null)]
+    [InlineData(",\"usageMetadata\":{\"cachedContentTokenCount\":0}", 0)]
+    [InlineData(",\"usageMetadata\":{\"cachedContentTokenCount\":400}", 400)]
+    public async Task ShouldPreserveCachedTokenCountPresenceAsync(string usageJson, int? expectedCount)
+    {
+        this._messageHandlerStub.ResponseToReturn.Content = new StringContent($$"""
+            {"candidates":[{"content":{"role":"model","parts":[{"text":"reply"}]},"finishReason":"STOP","index":0}]{{usageJson}}}
+            """);
+
+        var messages = await this.CreateChatCompletionClient().GenerateChatMessageAsync(CreateSampleChatHistory());
+
+        var metadata = Assert.IsType<GeminiMetadata>(Assert.Single(messages).Metadata);
+        Assert.Equal(expectedCount, metadata[nameof(GeminiMetadata.CachedContentTokenCount)]);
+        Assert.Equal(expectedCount ?? 0, metadata.CachedContentTokenCount);
     }
 
     [Fact]

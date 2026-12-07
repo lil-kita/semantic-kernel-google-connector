@@ -974,12 +974,11 @@ internal sealed class GeminiChatCompletionClient : ClientBase
     private static GeminiMetadata GetResponseMetadata(
         GeminiResponse geminiResponse,
         GeminiResponseCandidate candidate,
-        string? thoughtSignature = null) => new()
+        string? thoughtSignature = null) => new(geminiResponse.UsageMetadata?.CachedContentTokenCount)
         {
             FinishReason = candidate.FinishReason,
             Index = candidate.Index,
             PromptTokenCount = geminiResponse.UsageMetadata?.PromptTokenCount ?? 0,
-            CachedContentTokenCount = geminiResponse.UsageMetadata?.CachedContentTokenCount ?? 0,
             ThoughtsTokenCount = geminiResponse.UsageMetadata?.ThoughtsTokenCount ?? 0,
             CurrentCandidateTokenCount = candidate.TokenCount,
             CandidatesTokenCount = geminiResponse.UsageMetadata?.CandidatesTokenCount ?? 0,
